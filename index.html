@@ -1,255 +1,36 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CSP NAVIKA</title>
 <style>
+:root{--navy:#12345a;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ee;--green:#16834a;--red:#bd3434}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#17243a}
-header{background:#123b70;color:white;padding:20px}
-header h2{margin:0}
-main{padding:18px;max-width:760px;margin:auto}
-.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 8px #0001}
-input,select,button{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px}
-button{background:#1764ad;color:white;border:0;font-weight:bold;cursor:pointer}
-button.secondary{background:#52657d}
-.stat{display:inline-block;width:48%;vertical-align:top}
-.hidden{display:none}
-small{color:#68778b}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:9px;border-bottom:1px solid #e4e9f0}
-.table-wrap{overflow-x:auto}
-.notice{background:#fff7df;padding:12px;border-radius:8px;color:#654d00;font-size:14px}
-.success{color:#176b38}
-.error{color:#b42318}
-h3{margin-top:4px}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172333}
+header{background:var(--navy);color:white;padding:18px}
+header h1{margin:0;font-size:23px}
+header p{margin:6px 0 0}
+main{max-width:1050px;margin:18px auto;padding:0 12px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 13px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:bold;margin:9px 0 5px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px}
+button{border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 15px;font-weight:bold;margin:7px 5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#f6f9fd;border:1px solid var(--line);padding:13px;border-radius:9px}
+.stat b{display:block;font-size:24px;color:var(--navy);margin-top:5px}
+.small{font-size:12px;color:#596879}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+th{background:#f3f7fb}
+.scroll{overflow-x:auto}
+.notice{background:#fff8e8;border:1px solid #f1d69b;padding:11px;border-radius:8px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.tabs button{margin:0}
+@media print{header,.no-print,#loginCard,button{display:none!important}}
 </style>
 </head>
-<body>
-<header>
-<h2>⚓ CSP NAVIKA</h2>
-<small style="color:white">Main KO &amp; Sub-KO Management — Version 2.0 Demo</small>
-</header>
-<main>
-<section id="login" class="card">
-<h2>Login</h2>
-<label for="role">Select KO</label>
-<select id="role">
-<option value="main">Main KO</option>
-<option value="ravi">Ravi Sub-KO</option>
-<option value="sita">Sita Sub-KO</option>
-</select>
-<label for="pin">Enter Demo PIN</label>
-<input id="pin" type="password" maxlength="6" inputmode="numeric" placeholder="6 digit PIN">
-<button onclick="login()">Login</button>
-<p id="error" class="error"></p>
-<small>Demo PIN: 123456</small>
-</section>
-
-<section id="dashboard" class="hidden">
-<div class="card">
-<h2 id="welcome">Dashboard</h2>
-<p id="access"></p>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
-
-<div class="card stat">
-<h3>Account Openings</h3><h2 id="accounts">0</h2>
-</div>
-<div class="card stat">
-<h3>Pending</h3><h2 id="pending">0</h2>
-</div>
-
-<div class="card">
-<h3>Daily Work Count</h3>
-<p><small>Enter the number of tasks completed for the selected date. Enter zero if none.</small></p>
-<label for="workDate">Date</label>
-<input id="workDate" type="date">
-<label for="workType">Work type</label>
-<select id="workType">
-<option value="Account Opening">Account Opening</option>
-<option value="Cash Deposit">Cash Deposit</option>
-<option value="Cash Withdrawal">Cash Withdrawal</option>
-<option value="Money Transfer">Money Transfer</option>
-<option value="PMJJBY">PMJJBY</option>
-<option value="PMSBY">PMSBY</option>
-<option value="APY">APY</option>
-<option value="Triple S / Circle">Triple S / Circle</option>
-<option value="Other Work">Other Work</option>
-</select>
-<label for="workCount">Number completed</label>
-<input id="workCount" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter count">
-<button onclick="addWorkCount()">Submit Daily Count</button>
-<p id="workMessage"></p>
-</div>
-
-<div class="card">
-<h3 id="workRecordsTitle">My Daily Work Records</h3>
-<div id="workRecords">No work counts entered yet.</div>
-</div>
-
-<div id="mainSummaryCard" class="card hidden">
-<h3>Main KO — Sub-KO Daily Summary</h3>
-<label for="summaryDate">Filter by date</label>
-<input id="summaryDate" type="date" onchange="render()">
-<div id="mainSummary">No work counts entered yet.</div>
-</div>
-
-<div class="card">
-<h3>New Account Entry</h3>
-<p class="notice">Demo only. Do not enter real customer names, account numbers, mobile numbers, Aadhaar details, or other banking information.</p>
-<input id="holder" placeholder="Demo Account Holder Name">
-<input id="accno" placeholder="Demo Account Reference">
-<input id="mobile" placeholder="Demo Mobile Reference">
-<input id="village" placeholder="Village">
-<input id="address" placeholder="Address">
-<button onclick="addAccount()">Submit Account</button>
-<p id="message"></p>
-</div>
-
-<div class="card">
-<h3>Account Records</h3>
-<div id="records">No records yet.</div>
-</div>
-</section>
-</main>
-
-<script>
-let entries=[];
-let workEntries=[];
-let current="";
-
-function login(){
- const role=document.getElementById("role").value;
- const pin=document.getElementById("pin").value;
- if(pin!=="123456"){
-  document.getElementById("error").textContent="Incorrect demo PIN";
-  return;
- }
- current=role;
- document.getElementById("login").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("welcome").textContent=
-  role==="main"?"Main KO Dashboard":role.toUpperCase()+" Sub-KO Dashboard";
- document.getElementById("access").textContent=
-  role==="main"?"You can view all demo entries and Sub-KO daily counts.":"You can view and enter your own demo records.";
- document.getElementById("mainSummaryCard").classList.toggle("hidden",role!=="main");
- document.getElementById("workRecordsTitle").textContent=
-  role==="main"?"All Daily Work Records":"My Daily Work Records";
- const today=new Date();
- const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
- document.getElementById("workDate").value=localDate;
- document.getElementById("summaryDate").value=localDate;
- render();
-}
-
-function addWorkCount(){
- const date=document.getElementById("workDate").value;
- const type=document.getElementById("workType").value;
- const countText=document.getElementById("workCount").value;
- const count=Number(countText);
- const msg=document.getElementById("workMessage");
- if(!date||countText===""||!Number.isInteger(count)||count<0){
-  msg.className="error";
-  msg.textContent="Please select a date and enter a whole number zero or above.";
-  return;
- }
- workEntries.push({date,type,count,ko:current});
- msg.className="success";
- msg.textContent="Daily count saved in this demo.";
- document.getElementById("workCount").value="";
- render();
-}
-
-function addAccount(){
- const holder=document.getElementById("holder").value.trim();
- const accno=document.getElementById("accno").value.trim();
- const mobile=document.getElementById("mobile").value.trim();
- const village=document.getElementById("village").value.trim();
- const address=document.getElementById("address").value.trim();
- if(!holder||!accno||!mobile||!village||!address){
-  document.getElementById("message").textContent="Please fill all fields.";
-  return;
- }
- entries.push({holder,accno,mobile,village,address,ko:current,status:"Pending"});
- document.getElementById("message").textContent="Demo entry added.";
- ["holder","accno","mobile","village","address"].forEach(id=>document.getElementById(id).value="");
- render();
-}
-
-function render(){
- const visible=current==="main"?entries:entries.filter(e=>e.ko===current);
- document.getElementById("accounts").textContent=visible.length;
- document.getElementById("pending").textContent=visible.filter(e=>e.status==="Pending").length;
- const records=document.getElementById("records");
- records.innerHTML="";
- if(!visible.length){records.textContent="No records yet.";}
- else visible.forEach(e=>{
-  const item=document.createElement("div"); item.className="card";
-  const info=document.createElement("p");
-  info.textContent=e.holder+" | Reference: ****"+e.accno.slice(-4)+" | "+e.village+" | "+e.status;
-  item.appendChild(info);
-  if(current==="main"){
-   const approve=document.createElement("button"); approve.textContent="Approve";
-   approve.onclick=()=>{e.status="Approved";render();};
-   const correction=document.createElement("button"); correction.textContent="Correction Required";
-   correction.onclick=()=>{e.status="Correction Required";render();};
-   item.append(approve,correction);
-  }
-  records.appendChild(item);
- });
-
- const mine=current==="main"?workEntries:workEntries.filter(e=>e.ko===current);
- const wr=document.getElementById("workRecords"); wr.innerHTML="";
- if(!mine.length) wr.textContent="No work counts entered yet.";
- else {
-  const wrap=document.createElement("div");wrap.className="table-wrap";
-  const table=document.createElement("table");
-  table.innerHTML="<thead><tr><th>Date</th><th>KO</th><th>Work</th><th>Count</th></tr></thead>";
-  const body=document.createElement("tbody");
-  mine.slice().reverse().forEach(e=>{
-   const tr=document.createElement("tr");
-   [e.date,e.ko==="main"?"Main KO":e.ko.toUpperCase()+" Sub-KO",e.type,String(e.count)].forEach(v=>{
-    const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
-   });
-   body.appendChild(tr);
-  });
-  table.appendChild(body);wrap.appendChild(table);wr.appendChild(wrap);
- }
-
- if(current==="main"){
-  const date=document.getElementById("summaryDate").value;
-  const filtered=workEntries.filter(e=>!date||e.date===date);
-  const byKO={};
-  filtered.forEach(e=>{
-   if(!byKO[e.ko])byKO[e.ko]={total:0,types:{}};
-   byKO[e.ko].total+=e.count;
-   byKO[e.ko].types[e.type]=(byKO[e.ko].types[e.type]||0)+e.count;
-  });
-  const box=document.getElementById("mainSummary");box.innerHTML="";
-  if(!filtered.length){box.textContent="No work counts for this date.";return;}
-  const grand=filtered.reduce((s,e)=>s+e.count,0);
-  const total=document.createElement("p");total.innerHTML="<strong>All Sub-KO total: "+grand+"</strong>";box.appendChild(total);
-  Object.keys(byKO).sort().forEach(ko=>{
-   const section=document.createElement("div");section.className="card";
-   const h=document.createElement("strong");h.textContent=(ko==="main"?"Main KO":ko.toUpperCase()+" Sub-KO")+" — Total: "+byKO[ko].total;section.appendChild(h);
-   Object.keys(byKO[ko].types).forEach(type=>{
-    const p=document.createElement("p");p.textContent=type+": "+byKO[ko].types[type];section.appendChild(p);
-   });
-   box.appendChild(section);
-  });
- }
-}
-
-function logout(){
- current="";
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("login").classList.remove("hidden");
- document.getElementById("pin").value="";
- document.getElementById("error").textContent="";
-}
-</script>
-</body>
-</html>
