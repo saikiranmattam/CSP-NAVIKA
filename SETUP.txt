@@ -1,0 +1,31 @@
+CSP NAVIKA Firebase Starter — Setup checklist
+
+SAFETY
+- This is an independent demo starter, not an official SBI app.
+- Use only fictitious test data. Do not enter real customer/bank data.
+- Do not publish the app for real banking use without a qualified security review and authorization.
+
+1) Firebase Console -> Project settings (gear) -> General -> Your apps.
+2) Your existing CSP-NAVIKA LIVE Web app configuration has already been inserted into index.html.
+3) Firebase Authentication -> Sign-in method: enable Email/Password.
+5) Create test accounts in Authentication -> Users, or use Create demo user in the app.
+6) IMPORTANT: Sign-in alone does not grant app access. This starter requires trusted Firebase Auth custom claims:
+   - Main KO: { role: "main" }
+   - Sub-KO: { role: "sub", koId: "your-test-ko-id" }
+   These claims MUST be assigned by a trusted server using Firebase Admin SDK. Never let the browser/app assign its own role.
+7) Publish firestore.rules from this package in Firestore -> Rules. These rules expect the custom claims above.
+8) After claims are assigned, sign out and sign back in so the app refreshes the ID token.
+9) Test with fake records only. Main KO can read all demo records and approve/reject requests. Sub-KO can create/read only records for its own koId.
+
+The current Firestore rules you previously published (allow read, write: if false) block all database access.
+Replace them with the firestore.rules file ONLY after the trusted role-claim setup has been understood and reviewed.
+If you do not have a trusted server/Admin SDK setup, stop at the sign-in test. Do not weaken rules to "allow read, write: if true".
+
+Custom claims example (trusted Node.js server only; never put service-account credentials in index.html):
+  await getAuth().setCustomUserClaims(uid, { role: "main" });
+  await getAuth().setCustomUserClaims(subUid, { role: "sub", koId: "TEST-KO-01" });
+
+Firestore collections used:
+  demoAccounts, demoCash, demoTransactions, demoRequests
+
+This starter does not store account numbers, Aadhaar, phone numbers, customer names, or other banking/customer identifiers.
