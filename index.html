@@ -1,36 +1,543 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="te">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CSP NAVIKA</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSP NAVIKA Version 4</title>
 <style>
-:root{--navy:#12345a;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ee;--green:#16834a;--red:#bd3434}
+:root{--navy:#10345b;--blue:#1769aa;--bg:#f2f6fb;--line:#d9e3ee;--green:#16834a;--red:#b83232;--amber:#a86408}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172333}
-header{background:var(--navy);color:white;padding:18px}
+body{margin:0;background:var(--bg);color:#172333;font:15px Arial,sans-serif}
+header{background:var(--navy);color:white;padding:17px}
 header h1{margin:0;font-size:23px}
-header p{margin:6px 0 0}
-main{max-width:1050px;margin:18px auto;padding:0 12px}
-.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-h2{font-size:18px;margin:0 0 13px;color:var(--navy)}
-label{display:block;font-size:13px;font-weight:bold;margin:9px 0 5px}
+header p{margin:5px 0 0;color:#dceaff}
+main{max-width:1100px;margin:16px auto;padding:0 12px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin:0 0 13px;box-shadow:0 2px 8px #10243a0b}
+h2{font-size:18px;color:var(--navy);margin:0 0 12px}
+h3{font-size:15px;margin:13px 0 8px}
+label{display:block;font-weight:bold;font-size:13px;margin:8px 0 5px}
 input,select,textarea,button{font:inherit}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px}
-button{border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 15px;font-weight:bold;margin:7px 5px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stat{background:#f6f9fd;border:1px solid var(--line);padding:13px;border-radius:9px}
-.stat b{display:block;font-size:24px;color:var(--navy);margin-top:5px}
-.small{font-size:12px;color:#596879}
-.hidden{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
-th{background:#f3f7fb}
-.scroll{overflow-x:auto}
-.notice{background:#fff8e8;border:1px solid #f1d69b;padding:11px;border-radius:8px;font-size:13px}
-.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white}
+button{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 13px;font-weight:bold;margin:6px 5px 0 0;cursor:pointer}
+button.gray{background:#536779}
+button.green{background:var(--green)}
+button.red{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}
+.stat{background:#f5f8fc;border:1px solid var(--line);border-radius:9px;padding:12px;font-size:13px}
+.stat b{display:block;color:var(--navy);font-size:23px;margin-top:5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button{margin:0}
-@media print{header,.no-print,#loginCard,button{display:none!important}}
+.tabs button.active{background:#092f55}
+.hidden{display:none!important}
+.small{font-size:12px;color:#596879;line-height:1.5}
+.notice{background:#fff8e8;border:1px solid #efd69e;padding:11px;border-radius:9px;font-size:13px;line-height:1.5}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:9px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f2f6fa}
+.pill{display:inline-block;border-radius:20px;background:#eaf1f9;padding:4px 9px;font-size:12px}
+.ok{color:var(--green);font-weight:bold}
+.warn{color:var(--amber);font-weight:bold}
+.bad{color:var(--red);font-weight:bold}
+footer{text-align:center;color:#718096;font-size:12px;padding:18px}
+@media print{
+header,.no-print,#loginCard,button{display:none!important}
+body{background:white}
+.card{box-shadow:none}
+main{max-width:none}
+}
 </style>
 </head>
+<body>
+<header>
+<h1>CSP NAVIKA</h1>
+<p>Main KO &amp; Sub-KO Management · Version 4.0 Demo</p>
+</header>
+<main>
+
+<section id="loginCard" class="card">
+<h2>Demo Login</h2>
+<div class="grid">
+<div>
+<label>Role</label>
+<select id="role"></select>
+</div>
+<div>
+<label>Demo PIN</label>
+<input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="123456">
+</div>
+</div>
+<button onclick="login()">Login</button>
+<p class="small">Demo PIN: 123456 · నమూనా ఉపయోగం మాత్రమే.</p>
+</section>
+
+<section id="app" class="hidden">
+<div class="card no-print">
+<div class="grid">
+<div>
+<h2 id="welcome">Dashboard</h2>
+<span class="pill" id="badge"></span>
+</div>
+<div style="text-align:right">
+<button class="gray" onclick="logout()">Logout</button>
+</div>
+</div>
+<div class="tabs" id="tabs">
+<button class="active" onclick="tab('home',this)">Dashboard</button>
+<button onclick="tab('accounts',this)">Accounts &amp; Approvals</button>
+<button onclick="tab('cash',this)">Daily Cash</button>
+<button onclick="tab('targets',this)">Targets</button>
+<button onclick="tab('tx',this)">Transactions</button>
+<button onclick="tab('leave',this)">Requests</button>
+<button id="settingsBtn" onclick="tab('settings',this)">Control &amp; Backup</button>
+</div>
+</div>
+
+<section id="home" class="page">
+<div class="card">
+<h2>Dashboard Summary</h2>
+<div class="stats" id="stats"></div>
+</div>
+<div class="card">
+<h2>Alerts</h2>
+<div id="alerts"></div>
+</div>
+<div class="card">
+<h2>KO-wise Performance</h2>
+<div class="scroll" id="performance"></div>
+</div>
+</section>
+
+<section id="accounts" class="page hidden">
+<div class="card">
+<h2>New Demo Account Entry</h2>
+<div class="grid">
+<div>
+<label>Date</label>
+<input type="date" id="aDate">
+</div>
+<div>
+<label>KO</label>
+<select id="aKo"></select>
+</div>
+<div>
+<label>Village / Demo Label</label>
+<input id="aVillage" placeholder="Demo village">
+</div>
+<div>
+<label>Demo Reference ID</label>
+<input id="aRef" placeholder="DEMO-001">
+</div>
+</div>
+<button onclick="addAccount()">Submit for Approval</button>
+<p class="small">కల్పిత Demo ID మాత్రమే నమోదు చేయాలి. నిజమైన కస్టమర్ లేదా బ్యాంక్ వివరాలు వద్దు.</p>
+</div>
+<div class="card">
+<h2>Account Records &amp; Approvals</h2>
+<div id="accountsTable" class="scroll"></div>
+</div>
+</section>
+
+<section id="cash" class="page hidden">
+<div class="card">
+<h2>Daily Cash Report</h2>
+<div class="grid">
+<div><label>Date</label><input type="date" id="cDate"></div>
+<div><label>KO</label><select id="cKo"></select></div>
+<div><label>Opening Balance (₹)</label><input type="number" id="opening" min="0"></div>
+<div><label>Cash Received (₹)</label><input type="number" id="received" min="0"></div>
+<div><label>Withdrawals (₹)</label><input type="number" id="withdrawals" min="0"></div>
+<div><label>Expenses (₹)</label><input type="number" id="expenses" min="0"></div>
+</div>
+<h3>Closing Cash Denominations</h3>
+<div class="grid" id="denoms"></div>
+<div class="grid">
+<div><label>Coins Total (₹)</label><input id="coins" type="number" min="0" value="0"></div>
+<div><label>Calculated Closing Balance (₹)</label><input id="closing" readonly></div>
+<div><label>Denomination Total (₹)</label><input id="denomTotal" readonly></div>
+</div>
+<button onclick="saveCash()">Save Cash Report</button>
+</div>
+<div class="card">
+<h2>Cash Reports</h2>
+<div id="cashRows" class="scroll"></div>
+</div>
+</section>
+
+<section id="targets" class="page hidden">
+<div class="card">
+<h2>Monthly Targets – Main KO</h2>
+<div class="grid">
+<div><label>KO</label><select id="tKo"></select></div>
+<div><label>Month</label><input type="month" id="tMonth"></div>
+<div><label>Account Opening Target</label><input type="number" id="tAcc" min="0"></div>
+<div><label>PMJJBY Target</label><input type="number" id="tPm" min="0"></div>
+<div><label>PMSBY Target</label><input type="number" id="tPs" min="0"></div>
+<div><label>APY Target</label><input type="number" id="tApy" min="0"></div>
+</div>
+<button onclick="saveTarget()">Save Target</button>
+</div>
+<div class="card">
+<h2>Target Progress</h2>
+<div id="targetRows"></div>
+</div>
+</section>
+
+<section id="tx" class="page hidden">
+<div class="card">
+<h2>Transaction Count Entry</h2>
+<div class="grid">
+<div><label>Date</label><input type="date" id="xDate"></div>
+<div><label>KO</label><select id="xKo"></select></div>
+<div>
+<label>Status</label>
+<select id="xStatus">
+<option>Success</option>
+<option>Failure</option>
+<option>Pending</option>
+</select>
+</div>
+<div><label>Count</label><input type="number" id="xCount" min="0"></div>
+</div>
+<label>Note (optional)</label>
+<input id="xNote">
+<button onclick="addTx()">Add Count</button>
+</div>
+<div class="card">
+<h2>Reports</h2>
+<div class="grid">
+<div><label>From</label><input type="date" id="from" onchange="render()"></div>
+<div><label>To</label><input type="date" id="to" onchange="render()"></div>
+</div>
+<div id="txStats" class="stats"></div>
+<div id="txRows" class="scroll"></div>
+<button class="green" onclick="csv()">Download CSV</button>
+<button onclick="print()">Print / Save PDF</button>
+</div>
+</section>
+
+<section id="leave" class="page hidden">
+<div class="card">
+<h2>Leave / Cash Request</h2>
+<div class="grid">
+<div>
+<label>Request Type</label>
+<select id="rType">
+<option>Leave Request</option>
+<option>Cash Request</option>
+</select>
+</div>
+<div><label>Date</label><input type="date" id="rDate"></div>
+<div><label>Details (demo only)</label><input id="rNote" placeholder="Short reason / demo note"></div>
+</div>
+<button onclick="addRequest()">Submit Request</button>
+</div>
+<div class="card">
+<h2>Requests &amp; Decisions</h2>
+<div id="requestRows" class="scroll"></div>
+</div>
+</section>
+
+<section id="settings" class="page hidden">
+<div class="card">
+<h2>Main KO Control Panel</h2>
+<div class="grid">
+<div><label>Sub-KO 1 Name</label><input id="n1"></div>
+<div><label>Sub-KO 2 Name</label><input id="n2"></div>
+</div>
+<button onclick="saveNames()">Save Names</button>
+</div>
+<div class="card">
+<h2>Data Backup &amp; Restore</h2>
+<button class="green" onclick="backup()">Download Backup JSON</button>
+<label>Restore demo backup JSON</label>
+<input type="file" id="restoreFile" accept="application/json">
+<button onclick="restore()">Restore Backup</button>
+<button class="red" onclick="resetData()">Clear Demo Data</button>
+<p class="small">Backup ఈ బ్రౌజర్‌లోని demo records మాత్రమే. నిజమైన banking records కోసం ఉపయోగించవద్దు.</p>
+</div>
+</section>
+</section>
+
+<div class="notice">
+<b>భద్రతా గమనిక:</b>
+ఇది Version 4 UI/workflow demo మాత్రమే. PIN 123456 అందరికీ ఒకటే; ఇది నిజమైన authentication కాదు. డేటా ఈ బ్రౌజర్‌లో మాత్రమే localStorageలో ఉంటుంది. Server sync, encrypted storage, secure role-based access, audit-grade approvals లేవు. నిజమైన SBI లేదా customer data, PINలు, account numbers, Aadhaar, mobile numbers నమోదు చేయవద్దు. నిజమైన వినియోగానికి అధీకృత backend మరియు భద్రతా సమీక్ష అవసరం.
+</div>
+</main>
+<footer>CSP NAVIKA · Independent Demo · Not an official SBI application</footer>
+
+<script>
+const KEY='csp_navika_v4_demo';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
+names:['Sub-KO 1','Sub-KO 2'],
+accounts:[],cash:[],targets:[],tx:[],requests:[]
+};
+let current='';
+const roles=['main','sub1','sub2'];
+const today=()=>new Date().toISOString().slice(0,10);
+const month=()=>today().slice(0,7);
+const label=r=>r==='main'?'Main KO':data.names[r==='sub1'?0:1];
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function table(h,rows){
+return rows.length?
+'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+
+'</tbody></table>':'<p class="small">ఇంకా రికార్డులు లేవు.</p>';
+}
+
+function fill(id){
+let e=document.getElementById(id);
+e.innerHTML=roles.map(r=>`<option value="${r}">${esc(label(r))}</option>`).join('');
+}
+
+function setup(){
+document.getElementById('role').innerHTML=roles.map(r=>`<option value="${r}">${esc(label(r))}</option>`).join('');
+['aKo','cKo','tKo','xKo'].forEach(fill);
+document.getElementById('n1').value=data.names[0];
+document.getElementById('n2').value=data.names[1];
+document.getElementById('denoms').innerHTML=[500,200,100,50,20,10,5,2,1].map(v=>`<div><label>₹${v} notes/coins count</label><input type="number" min="0" value="0" id="d${v}"></div>`).join('');
+['aDate','cDate','xDate','rDate'].forEach(id=>document.getElementById(id).value=today());
+document.getElementById('tMonth').value=month();
+}
+
+function login(){
+if(document.getElementById('pin').value!=='123456')return alert('Demo PIN తప్పు');
+current=document.getElementById('role').value;
+document.getElementById('loginCard').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('welcome').textContent='Welcome, '+label(current);
+document.getElementById('badge').textContent=label(current);
+document.getElementById('settingsBtn').classList.toggle('hidden',current!=='main');
+['aKo','cKo','tKo','xKo'].forEach(fill);
+render();
+}
+
+function logout(){
+current='';
+document.getElementById('app').classList.add('hidden');
+document.getElementById('loginCard').classList.remove('hidden');
+document.getElementById('pin').value='';
+}
+
+function tab(id,b){
+document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+render();
+}
+
+function addAccount(){
+let ko=document.getElementById('aKo').value;
+if(current!=='main'&&ko!==current)return alert('మీ KO మాత్రమే ఎంచుకోండి');
+let village=document.getElementById('aVillage').value.trim();
+let ref=document.getElementById('aRef').value.trim();
+if(!village||!ref)return alert('Demo Village, Demo ID ఇవ్వండి');
+data.accounts.push({id:Date.now(),date:document.getElementById('aDate').value,ko,village,ref,status:'Pending'});
+save();
+document.getElementById('aVillage').value='';
+document.getElementById('aRef').value='';
+render();
+}
+
+function decideAccount(id,status){
+if(current!=='main')return;
+let a=data.accounts.find(x=>x.id===id);
+if(a){a.status=status;save();render();}
+}
+
+function cashCalc(){
+let open=+opening.value||0;
+let rec=+received.value||0;
+let wd=+withdrawals.value||0;
+let ex=+expenses.value||0;
+let total=[500,200,100,50,20,10,5,2,1].reduce((s,v)=>s+v*(+document.getElementById('d'+v).value||0),0)+(+coins.value||0);
+denomTotal.value=total;
+closing.value=open+rec-wd-ex;
+}
+
+function saveCash(){
+let ko=cKo.value;
+if(current!=='main'&&ko!==current)return alert('మీ KO మాత్రమే ఎంచుకోండి');
+cashCalc();
+let closingValue=+closing.value;
+let denom=+denomTotal.value;
+data.cash.push({date:cDate.value,ko,opening:+opening.value||0,received:+received.value||0,withdrawals:+withdrawals.value||0,expenses:+expenses.value||0,closing:closingValue,denom,match:closingValue===denom});
+save();
+render();
+alert(closingValue===denom?'Cash report saved. Denomination matches.':'Cash report saved. Warning: closing balance and denomination total do not match.');
+}
+
+function saveTarget(){
+if(current!=='main')return;
+let ko=tKo.value;
+data.targets=data.targets.filter(t=>!(t.ko===ko&&t.month===tMonth.value));
+data.targets.push({ko,month:tMonth.value,acc:+tAcc.value||0,pm:+tPm.value||0,ps:+tPs.value||0,apy:+tApy.value||0});
+save();
+render();
+}
+
+function addTx(){
+let ko=xKo.value;
+if(current!=='main'&&ko!==current)return alert('మీ KO మాత్రమే ఎంచుకోండి');
+let n=+xCount.value;
+if(!Number.isInteger(n)||n<0)return alert('సరైన count ఇవ్వండి');
+data.tx.push({date:xDate.value,ko,status:xStatus.value,count:n,note:xNote.value});
+save();
+xCount.value='';
+xNote.value='';
+render();
+}
+
+function addRequest(){
+data.requests.push({id:Date.now(),ko:current,type:rType.value,date:rDate.value,note:rNote.value,status:'Pending'});
+save();
+rNote.value='';
+render();
+}
+
+function decideReq(id,s){
+if(current!=='main')return;
+let r=data.requests.find(x=>x.id===id);
+if(r){r.status=s;save();render();}
+}
+
+function saveNames(){
+if(current!=='main')return;
+data.names=[n1.value.trim()||'Sub-KO 1',n2.value.trim()||'Sub-KO 2'];
+save();
+setup();
+badge.textContent=label(current);
+welcome.textContent='Welcome, '+label(current);
+render();
+}
+
+function txTotals(list){
+return ['Success','Failure','Pending'].map(s=>list.filter(t=>t.status===s).reduce((a,t)=>a+t.count,0));
+}
+
+function render(){
+let visibleAccounts=data.accounts.filter(a=>current==='main'||a.ko===current);
+let visibleCash=data.cash.filter(a=>current==='main'||a.ko===current);
+let visibleReq=data.requests.filter(a=>current==='main'||a.ko===current);
+
+accountsTable.innerHTML=table(
+['Date','KO','Demo Village','Demo ID','Status','Action'],
+visibleAccounts.map(a=>[a.date,label(a.ko),esc(a.village),esc(a.ref),a.status,current==='main'&&a.status==='Pending'?`<button class="green" onclick="decideAccount(${a.id},'Approved')">Approve</button><button class="red" onclick="decideAccount(${a.id},'Rejected')">Reject</button>`:'—'])
+);
+
+cashRows.innerHTML=table(
+['Date','KO','Opening','Received','Withdrawals','Expenses','Closing','Denomination','Check'],
+visibleCash.map(c=>[c.date,label(c.ko),c.opening,c.received,c.withdrawals,c.expenses,c.closing,c.denom,c.match?'<span class="ok">Match</span>':'<span class="bad">Mismatch</span>'])
+);
+
+requestRows.innerHTML=table(
+['Date','KO','Type','Details','Status','Action'],
+visibleReq.map(r=>[r.date,label(r.ko),r.type,esc(r.note),r.status,current==='main'&&r.status==='Pending'?`<button class="green" onclick="decideReq(${r.id},'Approved')">Approve</button><button class="red" onclick="decideReq(${r.id},'Rejected')">Reject</button>`:'—'])
+);
+
+let tx=data.tx.filter(t=>current==='main'||t.ko===current);
+let v=txTotals(tx);
+let pending=data.accounts.filter(a=>a.status==='Pending').length+data.requests.filter(a=>a.status==='Pending').length;
+let short=visibleCash.filter(c=>!c.match).length;
+
+stats.innerHTML=[
+['Accounts',visibleAccounts.length],
+['Pending approvals',current==='main'?pending:data.accounts.filter(a=>a.ko===current&&a.status==='Pending').length],
+['Success transactions',v[0]],
+['Cash mismatches',short]
+].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('');
+
+alerts.innerHTML=(pending?`<p class="warn">${pending} pending approval/request(s).</p>`:'<p class="ok">No pending approvals.</p>')+(short?`<p class="bad">${short} cash report(s) have denomination mismatch.</p>`:'');
+
+performance.innerHTML=table(
+['KO','Accounts','Approved','Pending','Success','Failure','Pending Tx'],
+roles.filter(r=>current==='main'||r===current).map(r=>[
+label(r),
+data.accounts.filter(a=>a.ko===r).length,
+data.accounts.filter(a=>a.ko===r&&a.status==='Approved').length,
+data.accounts.filter(a=>a.ko===r&&a.status==='Pending').length,
+...txTotals(data.tx.filter(t=>t.ko===r))
+])
+);
+
+let a=from.value,b=to.value;
+let list=tx.filter(t=>(!a||t.date>=a)&&(!b||t.date<=b));
+let tt=txTotals(list);
+
+txStats.innerHTML=['Success','Failure','Pending','Total'].map((s,i)=>`<div class="stat">${s}<b>${i===3?tt.reduce((x,y)=>x+y,0):tt[i]}</b></div>`).join('');
+
+txRows.innerHTML=table(
+['Date','KO','Status','Count','Note'],
+list.map(t=>[t.date,label(t.ko),t.status,t.count,esc(t.note)])
+);
+
+let targetList=data.targets.filter(t=>current==='main'||t.ko===current);
+targetRows.innerHTML=table(
+['Month','KO','Accounts target','PMJJBY','PMSBY','APY'],
+targetList.map(t=>[t.month,label(t.ko),t.acc,t.pm,t.ps,t.apy])
+);
+}
+
+function csv(){
+let a=data.tx.filter(t=>current==='main'||t.ko===current);
+let rows=[['Date','KO','Status','Count','Note'],...a.map(t=>[t.date,label(t.ko),t.status,t.count,t.note])];
+let s=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+let u=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'text/csv'}));
+let el=document.createElement('a');
+el.href=u;
+el.download='CSP-NAVIKA-V4-demo.csv';
+el.click();
+URL.revokeObjectURL(u);
+}
+
+function backup(){
+let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+let a=document.createElement('a');
+a.href=u;
+a.download='CSP-NAVIKA-V4-demo-backup.json';
+a.click();
+URL.revokeObjectURL(u);
+}
+
+function restore(){
+let f=restoreFile.files[0];
+if(!f)return alert('Backup JSON ఎంచుకోండి');
+let r=new FileReader();
+r.onload=()=>{
+try{
+let d=JSON.parse(r.result);
+if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.tx))throw Error();
+data={names:d.names||['Sub-KO 1','Sub-KO 2'],accounts:d.accounts,cash:d.cash||[],targets:d.targets||[],tx:d.tx,requests:d.requests||[]};
+save();
+setup();
+render();
+alert('Demo backup restored');
+}catch(e){alert('Invalid backup file');}
+};
+r.readAsText(f);
+}
+
+function resetData(){
+if(confirm('ఈ బ్రౌజర్‌లోని అన్ని CSP NAVIKA demo records తొలగించాలా?')){
+data={names:['Sub-KO 1','Sub-KO 2'],accounts:[],cash:[],targets:[],tx:[],requests:[]};
+save();
+setup();
+render();
+}
+}
+
+['opening','received','withdrawals','expenses','coins'].forEach(id=>
+document.addEventListener('input',e=>{
+if(e.target.id===id||e.target.id.startsWith('d'))cashCalc();
+})
+);
+
+setup();
+</script>
+</body>
+</html>
