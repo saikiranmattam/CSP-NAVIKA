@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSP Navika</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f5fa;color:#17243a}
+header{background:#123b70;color:white;padding:20px}
+header h2{margin:0}
+main{padding:18px;max-width:700px;margin:auto}
+.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 8px #0001}
+input,select,button{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px}
+button{background:#1764ad;color:white;border:0;font-weight:bold}
+.stat{display:inline-block;width:48%;vertical-align:top}
+.hidden{display:none}
+small{color:#68778b}
+</style>
+</head>
+<body>
+<header>
+<h2>⚓ CSP NAVIKA</h2>
+<small style="color:white">Main KO & Sub-KO Management</small>
+</header>
 
+<main>
+<section id="login" class="card">
+<h2>Login</h2>
+<label>Select KO</label>
+<select id="role">
+<option value="main">Main KO</option>
+<option value="ravi">Ravi Sub-KO</option>
+<option value="sita">Sita Sub-KO</option>
+</select>
+<label>Enter Demo PIN</label>
+<input id="pin" type="password" maxlength="6" placeholder="6 digit PIN">
+<button onclick="login()">Login</button>
+<p id="error" style="color:red"></p>
+<small>Demo PIN: 123456</small>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2 id="welcome">Dashboard</h2>
+<p id="access"></p>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="card stat">
+<h3>Account Openings</h3>
+<h2 id="accounts">0</h2>
+</div>
+<div class="card stat">
+<h3>Pending</h3>
+<h2 id="pending">0</h2>
+</div>
+
+<div class="card">
+<h3>New Account Entry</h3>
+<input id="holder" placeholder="Account Holder Name">
+<input id="accno" placeholder="Account Number">
+<input id="mobile" placeholder="Mobile Number">
+<input id="village" placeholder="Village">
+<input id="address" placeholder="Address">
+<button onclick="addAccount()">Submit Account</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>Account Records</h3>
+<div id="records">No records yet.</div>
+</div>
+</section>
+</main>
+
+<script>
+let entries=[];
+let current="";
+
+function login(){
+ const role=document.getElementById("role").value;
+ const pin=document.getElementById("pin").value;
+ if(pin!=="123456"){
+  document.getElementById("error").textContent="Incorrect demo PIN";
+  return;
+ }
+ current=role;
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("welcome").textContent=
+ role==="main"?"Main KO Dashboard":role.toUpperCase()+" Sub-KO Dashboard";
+ document.getElementById("access").textContent=
+ role==="main"?"You can view all demo entries.":"You can view your demo entries.";
+ render();
+}
+
+function addAccount(){
+ const holder=document.getElementById("holder").value.trim();
+ const accno=document.getElementById("accno").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
+ const village=document.getElementById("village").value.trim();
+ const address=document.getElementById("address").value.trim();
+ if(!holder||!accno||!mobile||!village||!address){
+  document.getElementById("message").textContent="Please fill all fields.";
+  return;
+ }
+ entries.push({holder,accno,mobile,village,address,ko:current,status:"Pending"});
+ document.getElementById("message").textContent="Demo entry added.";
+ ["holder","accno","mobile","village","address"].forEach(id=>document.getElementById(id).value="");
+ render();
+}
+
+function render(){
+ const visible=current==="main"?entries:entries.filter(e=>e.ko===current);
+ document.getElementById("accounts").textContent=visible.length;
+ document.getElementById("pending").textContent=visible.filter(e=>e.status==="Pending").length;
+ const records=document.getElementById("records");
+ records.innerHTML="";
+ if(!visible.length){records.textContent="No records yet.";return;}
+ visible.forEach((e)=>{
+  const item=document.createElement("div");
+  item.className="card";
+  const info=document.createElement("p");
+  info.textContent=e.holder+" | Account: ****"+e.accno.slice(-4)+" | "+e.village+" | "+e.status;
+  item.appendChild(info);
+  if(current==="main"){
+   const approve=document.createElement("button");
+   approve.textContent="Approve";
+   approve.onclick=()=>{e.status="Approved";render();};
+   const correction=document.createElement("button");
+   correction.textContent="Correction Required";
+   correction.onclick=()=>{e.status="Correction Required";render();};
+   item.append(approve,correction);
+  }
+  records.appendChild(item);
+ });
+}
+
+function logout(){
+ current="";
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("pin").value="";
+}
+</script>
+</body>
+</html>
